@@ -65,7 +65,7 @@ set "REPAIR_EXISTING=0"
 
 if exist "%PROJECT_DIR%\package.json" (
     echo [!] Project already exists at:
-    echo     %PROJECT_DIR%
+    echo     "%PROJECT_DIR%"
     echo.
     if defined ANGULAR14_NONINTERACTIVE (
         call :pick_next_project_dir
@@ -270,10 +270,10 @@ if not exist "%PROJECTS_ROOT%" (
     )
 )
 
+set "SKIP_GIT_FLAG="
+where git >nul 2>&1 || set "SKIP_GIT_FLAG=--skip-git"
 if "%REPAIR_EXISTING%"=="0" (
     cd /d "%PROJECTS_ROOT%"
-    set "SKIP_GIT_FLAG="
-    where git >nul 2>&1 || set "SKIP_GIT_FLAG=--skip-git"
     call "%NPM_PREFIX%\ng.cmd" new "%PROJECT_NAME%" --routing --style=css --package-manager=npm --interactive=false --skip-install %SKIP_GIT_FLAG%
     if errorlevel 1 (
         set "FAIL_REASON=ng new %PROJECT_NAME% failed."
@@ -356,7 +356,7 @@ if defined CODE_CMD (
     call "%CODE_CMD%" "%PROJECT_DIR%"
 ) else (
     echo       [!] VS Code was not found on this PC.
-    echo           Install VS Code and open folder: %PROJECT_DIR%
+    echo           Install VS Code and open folder: "%PROJECT_DIR%"
 )
 
 :done
